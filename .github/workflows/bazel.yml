@@ -127,6 +127,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ inputs.node-version }}
+      - uses: GuillaumeFalourd/setup-rsync@v1.2
+      - run: rsync --version
       - name: Setup Bazel with caching
         if: inputs.caching
         uses: bazel-contrib/setup-bazel@0.18.0
