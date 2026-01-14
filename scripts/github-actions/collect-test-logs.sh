@@ -5,6 +5,7 @@
 set -euxo pipefail
 
 TESTLOGS_ROOT=$(bazel info bazel-testlogs)
+EXECUTION_ROOT=$(bazel info execution_root)
 
 LIST_FILE=""
 if [ -s build/failures/_run2.txt ]; then
@@ -36,3 +37,24 @@ while IFS= read -r target; do
     echo "Warning: No log found for $target at $log_source" >&2
   fi
 done < "$LIST_FILE"
+
+echo "COPYING TEST ARTIFACTS..."
+echo "PWD: $(pwd)"
+bazel info
+
+find $TESTLOGS_ROOT -name "*.png"
+find $TESTLOGS_ROOT -name "*.html"
+
+find $EXECUTION_ROOT -name "*.png"
+find $EXECUTION_ROOT -name "*.html"
+
+rsync --archive \
+  --include='*/' \
+  --include='*.png' \
+  --include='*.html' \
+  --exclude='*' \
+  --verbose \
+  --prune-empty-dirs \
+  $EXECUTION_ROOT/ build/failures/
+
+echo "COPIED TEST ARTIFACTS from $EXECUTION_ROOT to build/failures/."

@@ -15,12 +15,15 @@ if [ $# -gt 0 ] && [ "$1" = "true" ]; then
   CACHE_RESULTS="no"
 fi
 
+env
+
 # Now run the tests. The engflow build uses pinned browsers
 # so this should be fine
 # shellcheck disable=SC2046
 bazel --host_jvm_args=${HEAP_SIZE} test --config=rbe-ci --build_tests_only \
   --keep_going --flaky_test_attempts=2 \
   --cache_test_results=${CACHE_RESULTS} \
+  --test_env=TEST_ARTIFACTS_DIR --test_env=BAZEL_TESTLOGS \
   //... -- $(cat .skipped-tests | tr '\n' ' ')
 
 # Build the packages we want to ship to users

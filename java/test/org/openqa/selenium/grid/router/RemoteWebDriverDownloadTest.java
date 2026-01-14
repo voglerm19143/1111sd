@@ -116,6 +116,8 @@ class RemoteWebDriverDownloadTest extends JupiterTestBase {
     List<DownloadedFile> downloadedFiles = ((HasDownloads) localDriver).getDownloadedFiles();
     assertThat(downloadedFiles.stream().map(f -> f.getName()).collect(Collectors.toList()))
         .contains("file_1.txt", "file_2.jpg", "file-with-space 0 & _ ' ~.txt");
+    assertThat(downloadedFiles.stream().map(f -> f.getName()).collect(Collectors.toList()))
+        .contains("file_1.txt", "file_2.jpg", "OOOPS WRONG FILE!");
   }
 
   @ParameterizedTest

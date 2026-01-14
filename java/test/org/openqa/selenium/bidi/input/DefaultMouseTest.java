@@ -122,6 +122,7 @@ class DefaultMouseTest extends JupiterTestBase {
     WebElement dragReporter = driver.findElement(By.id("dragging_reports"));
     String text = dragReporter.getText();
     assertThat(text).matches("Nothing happened. (?:DragOut *)+DropIn RightItem 3");
+    assertThat(text).matches("BUG happened!");
   }
 
   @Test

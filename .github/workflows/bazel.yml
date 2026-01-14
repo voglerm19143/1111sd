@@ -127,6 +127,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ inputs.node-version }}
+      - uses: GuillaumeFalourd/setup-rsync@v1.2
+      - run: rsync --version
       - name: Setup Bazel with caching
         if: inputs.caching
         uses: bazel-contrib/setup-bazel@0.18.0
@@ -185,6 +187,21 @@ jobs:
       - name: Setup Safari
         if: inputs.browser == 'safari'
         run: sudo safaridriver --enable
+      - name: Test 'bazel info bazel-testlogs'
+        run: bazel info bazel-testlogs
+      - name: Compute bazel testlogs dir
+        run: |
+          echo "TEST_ARTIFACTS_DIR=$(bazel info bazel-testlogs)" >> "$GITHUB_ENV"
+          echo "BAZEL_TESTLOGS=$(bazel info bazel-testlogs)" >> "$GITHUB_ENV"
+      - name: Use env var
+        run: |
+          echo "Test logs are in: ${TEST_ARTIFACTS_DIR}"
+          echo "BAZEL_TESTLOGS: ${BAZEL_TESTLOGS}"
+          env
+      - name: Debug env
+        run: |
+          echo "BAZEL_TESTLOGS=$BAZEL_TESTLOGS"
+          echo "TEST_ARTIFACTS_DIR=$TEST_ARTIFACTS_DIR"
       - name: Run Bazel
         shell: bash
         env:
@@ -198,7 +215,7 @@ jobs:
       - name: Rerun failures with debug
         if: failure()
         shell: bash
-        run: ./scripts/github-actions/rerun-failures.sh '${{ inputs.run }}' '${{ inputs.rerun-with-debug }}'
+        run: ./scripts/github-actions/rerun-failures.sh '${{ inputs.run }}' '${{ inputs.rerun-with-debug }}' '--test_env=TEST_ARTIFACTS_DIR' '--test_env=BAZEL_TESTLOGS'
       - name: Collect failed test logs
         if: failure()
         shell: bash
@@ -230,7 +247,7 @@ jobs:
           git diff > changes.patch
       - name: "Upload changes"
         if: ${{ always() && inputs.artifact-name != 'ignore-artifacts' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: ${{ inputs.artifact-name }}
           path: changes.patch
