@@ -443,8 +443,10 @@ public class SeleniumExtension
 
   private File artifact(ExtensionContext context, String suffix, byte[] content)
       throws IOException {
-    String testArtifactsDir = requireNonNullElse(System.getenv("TEST_ARTIFACTS_DIR"), "bazel-testlogs");
-    System.out.printf("[DEBUG] env.TEST_ARTIFACTS_DIR=\"%s\"%n", System.getenv("TEST_ARTIFACTS_DIR"));
+    String testArtifactsDir =
+        requireNonNullElse(System.getenv("TEST_ARTIFACTS_DIR"), "bazel-testlogs");
+    System.out.printf(
+        "[DEBUG] env.TEST_ARTIFACTS_DIR=\"%s\"%n", System.getenv("TEST_ARTIFACTS_DIR"));
     System.out.printf("[DEBUG] testArtifactsDir=\"%s\"%n", testArtifactsDir);
     File parent = new File(testArtifactsDir + "/java/" + Browser.detect());
     File testClassFolder =
