@@ -209,10 +209,7 @@ jobs:
         with:
           name: test-logs-${{ inputs.os }}-${{ inputs.name }}-${{ inputs.browser }}
           retention-days: 7
-          path: |
-            build/failures/**
-            bazel-testlogs/**/*.html
-            bazel-testlogs/**/*.png
+          path: build/failures/**
       - name: Start SSH session
         if: failure() && runner.debug == '1'
         uses: mxschmitt/action-tmate@v3
