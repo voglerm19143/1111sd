@@ -443,14 +443,15 @@ public class SeleniumExtension
 
   private File artifact(ExtensionContext context, String suffix, byte[] content)
       throws IOException {
-    String testArtifactsDir =
-        requireNonNullElse(System.getenv("TEST_ARTIFACTS_DIR"), "bazel-testlogs");
+    File testArtifactsDir = new File("build/failures/java/" + Browser.detect());
     System.out.printf(
-        "[DEBUG] env.TEST_ARTIFACTS_DIR=\"%s\"%n", System.getenv("TEST_ARTIFACTS_DIR"));
+        "[DEBUG] testArtifactsDir=\"%s\"%n", testArtifactsDir.getAbsolutePath());
     System.out.printf("[DEBUG] testArtifactsDir=\"%s\"%n", testArtifactsDir);
     File parent = new File(testArtifactsDir + "/java/" + Browser.detect());
     File testClassFolder =
         new File(parent, context.getTestClass().map(Class::getName).orElse("-").replace('.', '/'));
+    System.out.printf(
+      "[DEBUG] testClassFolder=\"%s\"%n", testClassFolder.getAbsolutePath());
     if (!testClassFolder.exists()) {
       if (!testClassFolder.mkdirs()) {
         throw new IOException("Cannot create folder " + testClassFolder);
