@@ -192,9 +192,11 @@ jobs:
       - name: Compute bazel testlogs dir
         run: |
           echo "TEST_ARTIFACTS_DIR=$(bazel info bazel-testlogs)" >> "$GITHUB_ENV"
+          echo "BAZEL_TESTLOGS=$(bazel info bazel-testlogs)" >> "$GITHUB_ENV"
       - name: Use env var
         run: |
-          echo "Test logs are in: $TEST_ARTIFACTS_DIR"
+          echo "Test logs are in: ${TEST_ARTIFACTS_DIR}"
+          echo "BAZEL_TESTLOGS: ${BAZEL_TESTLOGS}"
           env
       - name: Debug env
         run: |
