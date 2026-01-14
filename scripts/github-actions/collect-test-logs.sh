@@ -40,15 +40,11 @@ done < "$LIST_FILE"
 
 echo "COPYING TEST ARTIFACTS..."
 echo "PWD: $(pwd)"
+bazel info
+
 echo "EXECUTION_ROOT: $EXECUTION_ROOT"
-echo rsync --archive \
-  --include='*/' \
-  --include='*.png' \
-  --include='*.html' \
-  --exclude='*' \
-  --verbose \
-  --prune-empty-dirs \
-  $EXECUTION_ROOT/ build/failures/
+find $EXECUTION_ROOT -name "*.png"
+find $EXECUTION_ROOT -name "*.html"
 
 rsync --archive \
   --include='*/' \
@@ -58,4 +54,5 @@ rsync --archive \
   --verbose \
   --prune-empty-dirs \
   $EXECUTION_ROOT/ build/failures/
-echo "COPIED TEST ARTIFACTS from ${$EXECUTION_ROOT} to build/failures/."
+
+echo "COPIED TEST ARTIFACTS from $EXECUTION_ROOT to build/failures/."
