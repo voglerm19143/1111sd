@@ -364,7 +364,7 @@ public class SeleniumExtension
       return nyi.anyMatch(driver -> current.matches(driver.value()));
     }
 
-    public boolean check() throws Exception {
+    public boolean check() {
       Optional<AnnotatedElement> element = context.getElement();
       Optional<NotYetImplementedList> notYetImplementedList =
           findAnnotation(element, NotYetImplementedList.class);
@@ -443,7 +443,10 @@ public class SeleniumExtension
 
   private File artifact(ExtensionContext context, String suffix, byte[] content)
       throws IOException {
-    File parent = new File("build/failures/java/" + Browser.detect());
+    String testArtifactsDir = requireNonNullElse(System.getenv("TEST_ARTIFACTS_DIR"), "bazel-testlogs");
+    System.out.printf("[DEBUG] env.TEST_ARTIFACTS_DIR=\"%s\"%n", System.getenv("TEST_ARTIFACTS_DIR"));
+    System.out.printf("[DEBUG] testArtifactsDir=\"%s\"%n", testArtifactsDir);
+    File parent = new File(testArtifactsDir + "/java/" + Browser.detect());
     File testClassFolder =
         new File(parent, context.getTestClass().map(Class::getName).orElse("-").replace('.', '/'));
     if (!testClassFolder.exists()) {

@@ -187,6 +187,13 @@ jobs:
       - name: Setup Safari
         if: inputs.browser == 'safari'
         run: sudo safaridriver --enable
+      - name: Compute bazel testlogs dir
+        run: |
+          echo "TEST_ARTIFACTS_DIR=$(bazel info bazel-testlogs)" >> $GITHUB_ENV
+      - name: Use env var
+        run: |
+          echo "Test logs are in: $TEST_ARTIFACTS_DIR"
+          ls "$TEST_ARTIFACTS_DIR"
       - name: Run Bazel
         shell: bash
         env:
