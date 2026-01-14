@@ -5,6 +5,7 @@
 set -euxo pipefail
 
 TESTLOGS_ROOT=$(bazel info bazel-testlogs)
+EXECUTION_ROOT=$(bazel info execution_root)
 
 LIST_FILE=""
 if [ -s build/failures/_run2.txt ]; then
@@ -37,6 +38,18 @@ while IFS= read -r target; do
   fi
 done < "$LIST_FILE"
 
+echo "COPYING TEST ARTIFACTS..."
+echo "PWD: $(pwd)"
+echo "EXECUTION_ROOT: $EXECUTION_ROOT"
+echo rsync --archive \
+  --include='*/' \
+  --include='*.png' \
+  --include='*.html' \
+  --exclude='*' \
+  --verbose \
+  --prune-empty-dirs \
+  $EXECUTION_ROOT/ build/failures/
+
 rsync --archive \
   --include='*/' \
   --include='*.png' \
@@ -44,4 +57,5 @@ rsync --archive \
   --exclude='*' \
   --verbose \
   --prune-empty-dirs \
-  $TESTLOGS_ROOT/ build/failures/
+  $EXECUTION_ROOT/ build/failures/
+echo "COPIED TEST ARTIFACTS from ${$EXECUTION_ROOT} to build/failures/."
