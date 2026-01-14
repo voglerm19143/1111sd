@@ -210,12 +210,12 @@ jobs:
         run: |
           mkdir -p build
           {
-            ${{ inputs.run }} --test_env=TEST_ARTIFACTS_DIR --test_env=BAZEL_TESTLOGS
+            ${{ inputs.run }}
           } 2>&1 | tee build/bazel-console.log
       - name: Rerun failures with debug
         if: failure()
         shell: bash
-        run: ./scripts/github-actions/rerun-failures.sh '${{ inputs.run }}' '${{ inputs.rerun-with-debug }}' --test_env=TEST_ARTIFACTS_DIR --test_env=BAZEL_TESTLOGS
+        run: ./scripts/github-actions/rerun-failures.sh '${{ inputs.run }}' '${{ inputs.rerun-with-debug }}' '--test_env=TEST_ARTIFACTS_DIR' '--test_env=BAZEL_TESTLOGS'
       - name: Collect failed test logs
         if: failure()
         shell: bash

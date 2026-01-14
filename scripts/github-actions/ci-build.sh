@@ -15,6 +15,8 @@ if [ $# -gt 0 ] && [ "$1" = "true" ]; then
   CACHE_RESULTS="no"
 fi
 
+env
+
 # Now run the tests. The engflow build uses pinned browsers
 # so this should be fine
 # shellcheck disable=SC2046
