@@ -114,6 +114,7 @@ class ChromeDriverFunctionalTest extends JupiterTestBase {
 
     assertThat(checkPermission(driver, CLIPBOARD_READ)).isEqualTo("denied");
     assertThat(checkPermission(driver, CLIPBOARD_WRITE)).isEqualTo("prompt");
+    assertThat(checkPermission(driver, CLIPBOARD_WRITE)).isEqualTo("BUG OOOOPS");
   }
 
   public String checkPermission(WebDriver driver, String permission) {
