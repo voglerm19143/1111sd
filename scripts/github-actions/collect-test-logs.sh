@@ -36,3 +36,12 @@ while IFS= read -r target; do
     echo "Warning: No log found for $target at $log_source" >&2
   fi
 done < "$LIST_FILE"
+
+rsync --archive \
+  --include='*/' \
+  --include='*.png' \
+  --include='*.html' \
+  --exclude='*' \
+  --verbose \
+  --prune-empty-dirs \
+  $TESTLOGS_ROOT/ build/failures/

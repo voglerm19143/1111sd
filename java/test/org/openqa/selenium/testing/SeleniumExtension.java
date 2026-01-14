@@ -443,7 +443,7 @@ public class SeleniumExtension
 
   private File artifact(ExtensionContext context, String suffix, byte[] content)
       throws IOException {
-    File parent = new File("build/failures/java");
+    File parent = new File("build/failures/java/" + Browser.detect());
     File testClassFolder =
         new File(parent, context.getTestClass().map(Class::getName).orElse("-").replace('.', '/'));
     if (!testClassFolder.exists()) {
