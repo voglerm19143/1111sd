@@ -187,13 +187,19 @@ jobs:
       - name: Setup Safari
         if: inputs.browser == 'safari'
         run: sudo safaridriver --enable
+      - name: Test 'bazel info bazel-testlogs'
+        run: bazel info bazel-testlogs
       - name: Compute bazel testlogs dir
         run: |
-          echo "TEST_ARTIFACTS_DIR=$(bazel info bazel-testlogs)" >> $GITHUB_ENV
+          echo "TEST_ARTIFACTS_DIR=$(bazel info bazel-testlogs)" >> "$GITHUB_ENV"
       - name: Use env var
         run: |
           echo "Test logs are in: $TEST_ARTIFACTS_DIR"
-          ls "$TEST_ARTIFACTS_DIR"
+          env
+      - name: Debug env
+        run: |
+          echo "BAZEL_TESTLOGS=$BAZEL_TESTLOGS"
+          echo "TEST_ARTIFACTS_DIR=$TEST_ARTIFACTS_DIR"
       - name: Run Bazel
         shell: bash
         env:
@@ -202,12 +208,12 @@ jobs:
         run: |
           mkdir -p build
           {
-            ${{ inputs.run }}
+            ${{ inputs.run }} --test_env=TEST_ARTIFACTS_DIR --test_env=BAZEL_TESTLOGS
           } 2>&1 | tee build/bazel-console.log
       - name: Rerun failures with debug
         if: failure()
         shell: bash
-        run: ./scripts/github-actions/rerun-failures.sh '${{ inputs.run }}' '${{ inputs.rerun-with-debug }}'
+        run: ./scripts/github-actions/rerun-failures.sh '${{ inputs.run }}' '${{ inputs.rerun-with-debug }}' --test_env=TEST_ARTIFACTS_DIR --test_env=BAZEL_TESTLOGS
       - name: Collect failed test logs
         if: failure()
         shell: bash
