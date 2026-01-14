@@ -75,6 +75,7 @@ class DragAndDropTest extends JupiterTestBase {
     WebElement img2 = wait.until(visibilityOfElementLocated(By.id("test2")));
     inputModule.perform(windowHandle, new Actions(driver).dragAndDrop(img2, img1).getSequences());
     assertThat(img2.getLocation()).isEqualTo(img1.getLocation());
+    assertThat(img2.getLocation()).isEqualTo(new Point(42, 666));
   }
 
   @SwitchToTopAfterTest
